@@ -1,4 +1,4 @@
-
+from selenium_tests.driver_setup import create_driver
 import csv
 from selenium import webdriver
 from selenium.webdriver.common.by import By
@@ -15,7 +15,7 @@ def test_product_search_with_csv():
             search_term = row["search_term"]
             expected_product = row["expected_product"]
 
-            driver = webdriver.Chrome()
+            driver = create_driver()
 
             try:
                 driver.get("https://automationexercise.com/products")

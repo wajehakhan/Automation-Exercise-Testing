@@ -1,15 +1,21 @@
-from selenium import webdriver
+
+import os
+import pytest
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
-from getpass import getpass
+from selenium_tests.driver_setup import create_driver
+
 
 def test_logout():
 
-    email_address = input("Enter your registered email: ")
-    password_value = getpass("Enter your password: ")
+    email_address = os.getenv("TEST_EMAIL")
+    password_value = os.getenv("TEST_PASSWORD")
 
-    driver = webdriver.Chrome()
+    if not email_address or not password_value:
+        pytest.skip("Login credentials are not configured.")
+
+    driver = create_driver()
 
     try:
         wait = WebDriverWait(driver, 20)

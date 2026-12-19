@@ -1,8 +1,8 @@
+from selenium_tests.driver_setup import create_driver
 from selenium import webdriver
 
 def test_homepage():
-    driver = webdriver.Chrome()
-
+    driver = create_driver()
     try:
         driver.get("https://automationexercise.com/")
 
