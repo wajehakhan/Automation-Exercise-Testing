@@ -1,10 +1,13 @@
-from selenium import webdriver
+
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
+from selenium_tests.driver_setup import create_driver
+
 
 def test_add_to_cart():
-    driver = webdriver.Chrome()
+
+    driver = create_driver()
 
     try:
         wait = WebDriverWait(driver, 15)

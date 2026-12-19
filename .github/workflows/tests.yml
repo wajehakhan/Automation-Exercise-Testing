@@ -29,4 +29,4 @@ jobs:
 
       - name: Run Selenium and API Tests
         run: |
-          pytest -v -s selenium_tests api_tests
+          python -m pytest -v -s selenium_tests api_tests
