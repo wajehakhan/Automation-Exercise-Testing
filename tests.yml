@@ -1,0 +1,43 @@
+
+name: Automation Exercise Testing
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    env:
+      PYTHONPATH: ${{ github.workspace }}
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set Up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install pytest selenium requests
+
+      - name: Set Up Chrome
+        uses: browser-actions/setup-chrome@v1
+
+      - name: Run Automation Tests
+        run: |
+          python -m pytest -v -s --junitxml=test-results.xml selenium_tests api_tests
+
+      - name: Upload Test Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: automation-test-report
+          path: test-results.xml
+          if-no-files-found: ignore
